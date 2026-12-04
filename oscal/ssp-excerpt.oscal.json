@@ -1,0 +1,402 @@
+{
+  "system-security-plan": {
+    "uuid": "0459bbb9-283d-5679-ae4f-90a7e0fa5f1d",
+    "metadata": {
+      "title": "Lab File Exchange System (LFES) - SSP Excerpt (Fictional)",
+      "last-modified": "2026-12-04T00:00:00-08:00",
+      "version": "0.1-draft",
+      "oscal-version": "1.1.2",
+      "remarks": "Fictional DoD-style lab system. Control narrative derived from SNHU IT-549 coursework (Nov 2026). Ten-control excerpt only."
+    },
+    "import-profile": {
+      "href": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_MODERATE-baseline_profile.json"
+    },
+    "system-characteristics": {
+      "system-ids": [
+        {
+          "identifier-type": "https://ietf.org/rfc/rfc4122",
+          "id": "d48e1c3c-ead3-5359-980f-7f7dcb54755b"
+        }
+      ],
+      "system-name": "Lab File Exchange System",
+      "system-name-short": "LFES",
+      "description": "<p>Fictional web-based managed file-transfer service in a DoD-style lab enclave. See docs/system-description.md.</p>",
+      "security-sensitivity-level": "moderate",
+      "system-information": {
+        "information-types": [
+          {
+            "uuid": "69aa4988-a233-5054-9609-5b4c2954699b",
+            "title": "Fictional controlled unclassified file-exchange content",
+            "description": "<p>Placeholder files exchanged between internal staff and external partners. Illustrative information type; a real system would use SP 800-60 types.</p>",
+            "confidentiality-impact": {
+              "base": "fips-199-moderate"
+            },
+            "integrity-impact": {
+              "base": "fips-199-moderate"
+            },
+            "availability-impact": {
+              "base": "fips-199-low"
+            }
+          }
+        ]
+      },
+      "security-impact-level": {
+        "security-objective-confidentiality": "fips-199-moderate",
+        "security-objective-integrity": "fips-199-moderate",
+        "security-objective-availability": "fips-199-low"
+      },
+      "status": {
+        "state": "under-development",
+        "remarks": "Hypothetical system. No assessment or authorization performed."
+      },
+      "authorization-boundary": {
+        "description": "<p>The file-transfer application, its host servers, local storage and backup copies, and its log output. Identity provider, SOC and central logging, backup location, and the software vendor are outside the boundary.</p>"
+      }
+    },
+    "system-implementation": {
+      "users": [
+        {
+          "uuid": "4fbc7b2a-cc9e-54ef-ab4a-494e6d5aebc9",
+          "title": "System administrator",
+          "role-ids": [
+            "system-administrator"
+          ],
+          "authorized-privileges": [
+            {
+              "title": "Administer LFES",
+              "functions-performed": [
+                "administration"
+              ]
+            }
+          ]
+        },
+        {
+          "uuid": "e1fe051d-01fc-5f63-94da-901161633c00",
+          "title": "Internal user",
+          "role-ids": [
+            "internal-user"
+          ],
+          "authorized-privileges": [
+            {
+              "title": "Upload and download files",
+              "functions-performed": [
+                "file-exchange"
+              ]
+            }
+          ]
+        },
+        {
+          "uuid": "524e749b-ea2e-5488-b9b8-a8b42bd01dd8",
+          "title": "Approved external partner",
+          "role-ids": [
+            "external-partner"
+          ],
+          "authorized-privileges": [
+            {
+              "title": "Exchange files with internal users",
+              "functions-performed": [
+                "file-exchange"
+              ]
+            }
+          ]
+        }
+      ],
+      "components": [
+        {
+          "uuid": "e0b19de3-b455-551a-b582-f7ae39c3691b",
+          "type": "software",
+          "title": "LFES file-transfer application",
+          "description": "<p>Fictional third-party file-transfer application and its hosts.</p>",
+          "status": {
+            "state": "under-development"
+          }
+        }
+      ]
+    },
+    "control-implementation": {
+      "description": "<p>Ten-control excerpt. Statuses are planned or partial; no control is marked implemented because the source plan is policy-level and no evidence exists.</p>",
+      "implemented-requirements": [
+        {
+          "uuid": "9d7ca8b2-164d-5db2-9a08-3d38afbbc303",
+          "control-id": "ac-2",
+          "props": [
+            {
+              "name": "implementation-status",
+              "ns": "http://csrc.nist.gov/ns/oscal",
+              "value": "partial"
+            }
+          ],
+          "statements": [
+            {
+              "statement-id": "ac-2_smt",
+              "uuid": "bf0f4d64-4698-5b46-a978-b8db3cabd010",
+              "by-components": [
+                {
+                  "component-uuid": "e0b19de3-b455-551a-b582-f7ae39c3691b",
+                  "uuid": "27373126-6cfa-5ff4-930d-59a7c432b3c6",
+                  "description": "<p>Least privilege and RBAC; quarterly access review; prompt removal of access after separation, role change, or termination. Account types, approval workflow, and automated management are not stated in the source plan (POAM-004, POAM-005).</p>",
+                  "implementation-status": {
+                    "state": "partial"
+                  }
+                }
+              ]
+            }
+          ],
+          "remarks": "Account Management. Intended implementation derived from the author's information assurance plan (SNHU IT-549 coursework, Nov 2026). Fictional system; nothing here is evidence of an operating control."
+        },
+        {
+          "uuid": "b9917cff-9e0f-59e1-ba9a-3c4492b83767",
+          "control-id": "ac-17",
+          "props": [
+            {
+              "name": "implementation-status",
+              "ns": "http://csrc.nist.gov/ns/oscal",
+              "value": "planned"
+            }
+          ],
+          "statements": [
+            {
+              "statement-id": "ac-17_smt",
+              "uuid": "8db6c443-2646-5eed-a83e-8e8902e4d650",
+              "by-components": [
+                {
+                  "component-uuid": "e0b19de3-b455-551a-b582-f7ae39c3691b",
+                  "uuid": "b17d869d-3471-5fda-95d5-841e4c796bc2",
+                  "description": "<p>Source plan is silent on remote access specifics. Intended access follows Zero Trust principles: no trust by network location, MFA for all users, device security validation, least privilege, segmentation. Derived, not stated (POAM-006).</p>",
+                  "implementation-status": {
+                    "state": "planned"
+                  }
+                }
+              ]
+            }
+          ],
+          "remarks": "Remote Access. Intended implementation derived from the author's information assurance plan (SNHU IT-549 coursework, Nov 2026). Fictional system; nothing here is evidence of an operating control."
+        },
+        {
+          "uuid": "a4cd0c01-ac10-5c96-9056-b92557de798a",
+          "control-id": "au-2",
+          "props": [
+            {
+              "name": "implementation-status",
+              "ns": "http://csrc.nist.gov/ns/oscal",
+              "value": "partial"
+            }
+          ],
+          "statements": [
+            {
+              "statement-id": "au-2_smt",
+              "uuid": "2cb723b4-32b1-5fe1-9094-8a2057368f9e",
+              "by-components": [
+                {
+                  "component-uuid": "e0b19de3-b455-551a-b582-f7ae39c3691b",
+                  "uuid": "d32b093b-2675-5e9f-bfa3-4e5dec7d0b1b",
+                  "description": "<p>Centralized logging, SIEM, activity logging, and continuous monitoring are required. The list of auditable events is not defined (POAM-007).</p>",
+                  "implementation-status": {
+                    "state": "partial"
+                  }
+                }
+              ]
+            }
+          ],
+          "remarks": "Event Logging. Intended implementation derived from the author's information assurance plan (SNHU IT-549 coursework, Nov 2026). Fictional system; nothing here is evidence of an operating control."
+        },
+        {
+          "uuid": "eab9383a-b81d-5810-893e-fcbc38e35838",
+          "control-id": "au-6",
+          "props": [
+            {
+              "name": "implementation-status",
+              "ns": "http://csrc.nist.gov/ns/oscal",
+              "value": "partial"
+            }
+          ],
+          "statements": [
+            {
+              "statement-id": "au-6_smt",
+              "uuid": "a7aa1b69-d554-57b6-bff9-9a1f29244fb7",
+              "by-components": [
+                {
+                  "component-uuid": "e0b19de3-b455-551a-b582-f7ae39c3691b",
+                  "uuid": "e42f4ce1-c7ef-5b8e-b4a7-5a904420f2ba",
+                  "description": "<p>SOC personnel provide continuous monitoring and investigate suspicious activity using centralized logging, SIEM, and threat intelligence; SOC function inherited from the enclave. Review frequency and escalation thresholds are not defined (POAM-008).</p>",
+                  "implementation-status": {
+                    "state": "partial"
+                  }
+                }
+              ]
+            }
+          ],
+          "remarks": "Audit Record Review, Analysis, and Reporting. Intended implementation derived from the author's information assurance plan (SNHU IT-549 coursework, Nov 2026). Fictional system; nothing here is evidence of an operating control."
+        },
+        {
+          "uuid": "51c535f6-cbd1-53f6-804e-d71c4f5fc5d2",
+          "control-id": "cm-6",
+          "props": [
+            {
+              "name": "implementation-status",
+              "ns": "http://csrc.nist.gov/ns/oscal",
+              "value": "planned"
+            }
+          ],
+          "statements": [
+            {
+              "statement-id": "cm-6_smt",
+              "uuid": "1d72955e-30a4-518b-a2e6-1d979cabeca5",
+              "by-components": [
+                {
+                  "component-uuid": "e0b19de3-b455-551a-b582-f7ae39c3691b",
+                  "uuid": "7ee83b4d-6d61-5fa0-b92f-2abe78af574f",
+                  "description": "<p>System administrators own configuration management. No configuration baseline or settings are defined in the source plan; baseline is planned (POAM-009).</p>",
+                  "implementation-status": {
+                    "state": "planned"
+                  }
+                }
+              ]
+            }
+          ],
+          "remarks": "Configuration Settings. Intended implementation derived from the author's information assurance plan (SNHU IT-549 coursework, Nov 2026). Fictional system; nothing here is evidence of an operating control."
+        },
+        {
+          "uuid": "07d87522-d67d-56dd-ad40-7d0143fa1662",
+          "control-id": "ia-2",
+          "props": [
+            {
+              "name": "implementation-status",
+              "ns": "http://csrc.nist.gov/ns/oscal",
+              "value": "planned"
+            }
+          ],
+          "statements": [
+            {
+              "statement-id": "ia-2_smt",
+              "uuid": "7ee8bca4-9efb-5be1-bbd9-b5a830bbf43e",
+              "by-components": [
+                {
+                  "component-uuid": "e0b19de3-b455-551a-b582-f7ae39c3691b",
+                  "uuid": "8200b968-ef36-591c-986f-1d6b035583e7",
+                  "description": "<p>MFA for all users; OAuth 2.0 and OpenID Connect for token-based authorization and authentication; continuous identity verification. Mechanism and product details are not stated (POAM-004).</p>",
+                  "implementation-status": {
+                    "state": "planned"
+                  }
+                }
+              ]
+            }
+          ],
+          "remarks": "Identification and Authentication (Organizational Users). Intended implementation derived from the author's information assurance plan (SNHU IT-549 coursework, Nov 2026). Fictional system; nothing here is evidence of an operating control."
+        },
+        {
+          "uuid": "0235ba36-29ad-50e2-9819-9bb57c8153d5",
+          "control-id": "ir-4",
+          "props": [
+            {
+              "name": "implementation-status",
+              "ns": "http://csrc.nist.gov/ns/oscal",
+              "value": "planned"
+            }
+          ],
+          "statements": [
+            {
+              "statement-id": "ir-4_smt",
+              "uuid": "fbca6428-0730-5c4f-b095-d6c49cda72b5",
+              "by-components": [
+                {
+                  "component-uuid": "e0b19de3-b455-551a-b582-f7ae39c3691b",
+                  "uuid": "3c4a14fe-78ba-5bb9-aa54-d823d219350a",
+                  "description": "<p>Enclave incident response program aligned with NIST and CISA guidance (inherited): preparation, detection, analysis, containment, eradication, recovery, lessons learned; notify SOC, which escalates to the CISO. Severity levels, reporting timelines, and LFES playbooks are not defined (POAM-014).</p>",
+                  "implementation-status": {
+                    "state": "planned"
+                  }
+                }
+              ]
+            }
+          ],
+          "remarks": "Incident Handling. Intended implementation derived from the author's information assurance plan (SNHU IT-549 coursework, Nov 2026). Fictional system; nothing here is evidence of an operating control."
+        },
+        {
+          "uuid": "2bd8b10a-2974-519e-a089-6bb3dc548501",
+          "control-id": "ra-5",
+          "props": [
+            {
+              "name": "implementation-status",
+              "ns": "http://csrc.nist.gov/ns/oscal",
+              "value": "partial"
+            }
+          ],
+          "statements": [
+            {
+              "statement-id": "ra-5_smt",
+              "uuid": "3b7d7a4f-e678-5e88-b265-04b6f0a1c62e",
+              "by-components": [
+                {
+                  "component-uuid": "e0b19de3-b455-551a-b582-f7ae39c3691b",
+                  "uuid": "921164d2-c6e5-5925-938f-8dbbcd9e3db3",
+                  "description": "<p>Vulnerability management activities and quarterly vulnerability assessments; findings feed improvement. Tools, scope, and remediation timelines are not defined (POAM-012).</p>",
+                  "implementation-status": {
+                    "state": "partial"
+                  }
+                }
+              ]
+            }
+          ],
+          "remarks": "Vulnerability Monitoring and Scanning. Intended implementation derived from the author's information assurance plan (SNHU IT-549 coursework, Nov 2026). Fictional system; nothing here is evidence of an operating control."
+        },
+        {
+          "uuid": "d7ccd31e-4954-5f59-96b5-1a8b0cd5c74b",
+          "control-id": "si-2",
+          "props": [
+            {
+              "name": "implementation-status",
+              "ns": "http://csrc.nist.gov/ns/oscal",
+              "value": "partial"
+            }
+          ],
+          "statements": [
+            {
+              "statement-id": "si-2_smt",
+              "uuid": "193a1d46-0263-54f7-8711-fc17d0f23867",
+              "by-components": [
+                {
+                  "component-uuid": "e0b19de3-b455-551a-b582-f7ae39c3691b",
+                  "uuid": "6df5df7d-dfb4-5f06-b255-9708f6f74f1d",
+                  "description": "<p>Patch management and rapid patching; software inventory recommended to track vendor software. Patch timelines by severity are not defined (POAM-011).</p>",
+                  "implementation-status": {
+                    "state": "partial"
+                  }
+                }
+              ]
+            }
+          ],
+          "remarks": "Flaw Remediation. Intended implementation derived from the author's information assurance plan (SNHU IT-549 coursework, Nov 2026). Fictional system; nothing here is evidence of an operating control."
+        },
+        {
+          "uuid": "53dc8cdf-1383-5874-853f-07e8516c49bf",
+          "control-id": "cp-9",
+          "props": [
+            {
+              "name": "implementation-status",
+              "ns": "http://csrc.nist.gov/ns/oscal",
+              "value": "partial"
+            }
+          ],
+          "statements": [
+            {
+              "statement-id": "cp-9_smt",
+              "uuid": "590f81f1-afe3-5f24-bdd2-0314c6d7990a",
+              "by-components": [
+                {
+                  "component-uuid": "e0b19de3-b455-551a-b582-f7ae39c3691b",
+                  "uuid": "a0c4539c-6387-5814-8178-4d8195ececa4",
+                  "description": "<p>Daily backups with geographically separate copies; offline backups as a ransomware mitigation; recovery from validated backups; recovery testing. RTO/RPO values are not defined and the plan conflicts on annual vs. semiannual testing (POAM-010).</p>",
+                  "implementation-status": {
+                    "state": "partial"
+                  }
+                }
+              ]
+            }
+          ],
+          "remarks": "System Backup. Intended implementation derived from the author's information assurance plan (SNHU IT-549 coursework, Nov 2026). Fictional system; nothing here is evidence of an operating control."
+        }
+      ]
+    }
+  }
+}
